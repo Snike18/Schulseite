@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Schulprojekt</title>
+
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      margin: 40px auto;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>Willkommen! 🚀</h1>
+    <p>Das ist meine erste Website.</p>
+
+    <button onclick="test()">
+      Klick mich!
+    </button>
+
+    <p id="ausgabe"></p>
+  </div>
+
+  <script>
+    function test() {
+      document.getElementById("ausgabe").innerText =
+        "Es funktioniert! 🎉";
+    }
+  </script>
+</body>
+</html>
