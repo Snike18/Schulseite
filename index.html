@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Schul-Quiz</title>
+
+<title>Nachhaltigkeits-Check Mülheim</title>
 
 <style>
 * {
@@ -13,15 +14,14 @@
 
 body {
     margin: 0;
+    padding: 30px 15px;
     font-family: Arial, sans-serif;
     background: #101827;
     color: white;
-    min-height: 100vh;
-    padding: 30px 15px;
 }
 
 .container {
-    max-width: 700px;
+    max-width: 750px;
     margin: auto;
 }
 
@@ -31,12 +31,13 @@ header {
 }
 
 header h1 {
-    font-size: 34px;
-    margin-bottom: 10px;
+    font-size: 32px;
+    color: #4ade80;
 }
 
 header p {
     color: #aab5c5;
+    line-height: 1.6;
 }
 
 .question {
@@ -49,13 +50,13 @@ header p {
 
 .question h3 {
     margin-top: 0;
-    font-size: 18px;
+    line-height: 1.5;
 }
 
 .option {
     display: block;
     background: #27364c;
-    padding: 13px;
+    padding: 14px;
     margin-top: 10px;
     border-radius: 9px;
     cursor: pointer;
@@ -68,7 +69,7 @@ header p {
 
 .option input {
     margin-right: 10px;
-    accent-color: #38bdf8;
+    accent-color: #4ade80;
 }
 
 button {
@@ -76,7 +77,7 @@ button {
     padding: 16px;
     border: none;
     border-radius: 10px;
-    background: #38bdf8;
+    background: #4ade80;
     color: #101827;
     font-size: 17px;
     font-weight: bold;
@@ -84,13 +85,13 @@ button {
 }
 
 button:hover {
-    background: #0ea5e9;
+    background: #22c55e;
 }
 
 #result {
     display: none;
     background: #1c293c;
-    border: 1px solid #38bdf8;
+    border: 1px solid #4ade80;
     border-radius: 14px;
     padding: 25px;
     margin-top: 25px;
@@ -98,13 +99,33 @@ button:hover {
 }
 
 #result h2 {
-    color: #38bdf8;
+    color: #4ade80;
 }
 
 #score {
-    font-size: 36px;
+    font-size: 32px;
     font-weight: bold;
     margin: 20px 0;
+}
+
+#percentage {
+    font-size: 20px;
+    color: #4ade80;
+}
+
+#bar {
+    height: 12px;
+    background: #344258;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#progress {
+    height: 100%;
+    width: 0%;
+    background: #4ade80;
+    transition: width 0.6s;
 }
 
 footer {
@@ -121,8 +142,12 @@ footer {
 <div class="container">
 
 <header>
-    <h1>🎓 Schul-Quiz</h1>
-    <p>Teste dein Wissen und finde heraus, wie gut du bist!</p>
+    <h1>🌱 Nachhaltigkeits-Check</h1>
+    <p>
+        Wie nachhaltig lebst du?
+        Wie stellst du dir die Zukunft Mülheims vor?
+        Finde es heraus!
+    </p>
 </header>
 
 <form id="quiz">
@@ -130,72 +155,164 @@ footer {
     <div id="questions"></div>
 
     <button type="submit">
-        Auswertung anzeigen
+        Ergebnis anzeigen
     </button>
 
 </form>
 
 <div id="result">
-    <h2>Dein Ergebnis</h2>
+
+    <h2>🌍 Dein Ergebnis</h2>
 
     <div id="score"></div>
+
+    <div id="percentage"></div>
+
+    <div id="bar">
+        <div id="progress"></div>
+    </div>
 
     <h3 id="category"></h3>
 
     <p id="message"></p>
 
+    <p style="color:#aab5c5;font-size:13px;">
+        Dein Ergebnis ist eine Orientierung
+        und keine Bewertung deiner Person.
+    </p>
+
     <button onclick="restartQuiz()">
-        Quiz wiederholen
+        Quiz erneut starten
     </button>
+
 </div>
+
+<footer>
+    Nachhaltigkeits-Check | Mülheim an der Ruhr
+</footer>
 
 </div>
 
 <script>
 
-// HIER KANNST DU DEINE FRAGEN ÄNDERN
+// FRAGEN UND ANTWORTEN
 
 const questions = [
 
-    {
-        question: "Welches Organ pumpt Blut durch den Körper?",
-        answers: ["Lunge", "Herz", "Leber", "Magen"],
-        correct: 1
-    },
+{
+    question: "Wie kommst du normalerweise zur Schule oder Arbeit?",
+    answers: [
+        "A: Zu Fuß oder mit dem Fahrrad",
+        "B: Mit Bus oder Bahn",
+        "C: Mit dem Auto",
+        "D: Ich werde meistens gefahren"
+    ],
+    points: [3, 2, 0, 1]
+},
 
-    {
-        question: "Was ist 12 x 8?",
-        answers: ["86", "92", "96", "108"],
-        correct: 2
-    },
+{
+    question: "Wie oft kaufst du neue Kleidung?",
+    answers: [
+        "A: Nur wenn ich wirklich etwas brauche",
+        "B: Ein paar Mal im Jahr",
+        "C: Ungefähr einmal im Monat",
+        "D: Sehr häufig, auch wenn ich nichts brauche"
+    ],
+    points: [3, 2, 1, 0]
+},
 
-    {
-        question: "Was ist die Hauptstadt von Frankreich?",
-        answers: ["Madrid", "Berlin", "Rom", "Paris"],
-        correct: 3
-    },
+{
+    question: "Wie gehst du mit Strom und Energie um?",
+    answers: [
+        "A: Ich achte immer darauf, Energie zu sparen",
+        "B: Meistens denke ich daran",
+        "C: Nur manchmal",
+        "D: Eigentlich achte ich kaum darauf"
+    ],
+    points: [3, 2, 1, 0]
+},
 
-    {
-        question: "Welche Wortart beschreibt eine Tätigkeit?",
-        answers: ["Nomen", "Verb", "Adjektiv", "Artikel"],
-        correct: 1
-    },
+{
+    question: "Wie sieht deine Ernährung aus?",
+    answers: [
+        "A: Überwiegend vegetarisch oder vegan",
+        "B: Ich esse nur gelegentlich Fleisch",
+        "C: Ich esse regelmäßig Fleisch",
+        "D: Ich esse fast täglich Fleisch"
+    ],
+    points: [3, 2, 1, 0]
+},
 
-    {
-        question: "Welcher Planet ist der Sonne am nächsten?",
-        answers: ["Venus", "Mars", "Merkur", "Jupiter"],
-        correct: 2
-    },
+{
+    question: "Was machst du mit übrig gebliebenem Essen?",
+    answers: [
+        "A: Ich bewahre es für später auf",
+        "B: Ich teile es mit anderen",
+        "C: Manchmal werfe ich es weg",
+        "D: Ich achte selten darauf"
+    ],
+    points: [3, 2, 1, 0]
+},
 
-    {
-        question: "ausländer?",
-        answers: ["Venus", "Mars", "Merkur", "Jupiter","nein"],
-        correct: 4
-    },
+{
+    question: "Wie wichtig ist dir nachhaltiges Wohnen?",
+    answers: [
+        "A: Sehr wichtig, zum Beispiel durch erneuerbare Energien",
+        "B: Ziemlich wichtig",
+        "C: Eher unwichtig",
+        "D: Darüber habe ich noch nicht nachgedacht"
+    ],
+    points: [3, 2, 1, 0]
+},
+
+{
+    question: "Was ist dir bei einem zukünftigen Arbeitsplatz am wichtigsten?",
+    answers: [
+        "A: Sinnvolle Arbeit für Mensch und Umwelt",
+        "B: Faire Bezahlung und gute Arbeitsbedingungen",
+        "C: Ein möglichst hohes Gehalt",
+        "D: Flexible Arbeitszeiten und Freizeit"
+    ],
+    points: [3, 2, 0, 1]
+},
+
+{
+    question: "Wie wichtig ist dir Bildung für deine Zukunft?",
+    answers: [
+        "A: Sehr wichtig, ich möchte mich immer weiterentwickeln",
+        "B: Wichtig, aber nicht mein einziges Ziel",
+        "C: Eher mittelmäßig",
+        "D: Ich mache mir darüber wenig Gedanken"
+    ],
+    points: [3, 2, 1, 0]
+},
+
+{
+    question: "Was sollte es in deiner Umgebung mehr geben?",
+    answers: [
+        "A: Parks und Grünflächen",
+        "B: Fahrradwege und Fußgängerzonen",
+        "C: Bezahlbare Wohnungen",
+        "D: Schulen und Bildungseinrichtungen"
+    ],
+    points: [3, 3, 3, 3]
+},
+
+{
+    question: "Wie würdest du dich für die Zukunft Mülheims einsetzen?",
+    answers: [
+        "A: Bei Umwelt- und Stadtprojekten mitmachen",
+        "B: Eigene Ideen und Vorschläge einbringen",
+        "C: Andere Menschen auf wichtige Themen aufmerksam machen",
+        "D: Ich würde mich eher nicht beteiligen"
+    ],
+    points: [3, 3, 2, 0]
+}
 
 ];
 
-// FRAGEN AUF DER SEITE ANZEIGEN
+
+// FRAGEN ANZEIGEN
 
 const questionContainer = document.getElementById("questions");
 
@@ -238,72 +355,97 @@ showQuestions();
 
 // AUSWERTUNG
 
-document.getElementById("quiz").addEventListener("submit", function(event) {
+document.getElementById("quiz").addEventListener(
+    "submit",
+    function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    let points = 0;
+        let totalPoints = 0;
 
-    // Prüfen, ob alle Fragen beantwortet wurden
+        for (let i = 0; i < questions.length; i++) {
 
-    for (let i = 0; i < questions.length; i++) {
+            const selected = document.querySelector(
+                `input[name="question${i}"]:checked`
+            );
 
-        const selected = document.querySelector(
-            `input[name="question${i}"]:checked`
+            if (!selected) {
+                alert("Bitte beantworte alle 10 Fragen!");
+                return;
+            }
+
+            const answerIndex = Number(selected.value);
+
+            totalPoints += questions[i].points[answerIndex];
+
+        }
+
+        const maxPoints = 30;
+
+        const percentage = Math.round(
+            (totalPoints / maxPoints) * 100
         );
 
-        if (!selected) {
-            alert("Bitte beantworte zuerst alle Fragen!");
-            return;
+        let category;
+        let message;
+
+        if (totalPoints >= 24) {
+
+            category = "🌱 Nachhaltigkeits-Profi";
+
+            message =
+            "Du achtest auf Nachhaltigkeit und möchtest " +
+            "auch die Zukunft deiner Stadt positiv mitgestalten. " +
+            "Weiter so!";
+
         }
 
-        if (Number(selected.value) === questions[i].correct) {
-            points++;
+        else if (totalPoints >= 15) {
+
+            category = "🌍 Auf einem guten Weg";
+
+            message =
+            "Du hast bereits ein gutes Bewusstsein für " +
+            "Nachhaltigkeit. Es gibt aber noch einige " +
+            "Möglichkeiten, dich weiterzuentwickeln.";
+
         }
 
+        else {
+
+            category = "🚀 Zukunfts-Entdecker";
+
+            message =
+            "Nachhaltigkeit spielt bisher eher eine kleinere " +
+            "Rolle. Vielleicht entdeckst du durch das Quiz " +
+            "neue Möglichkeiten für deinen Alltag.";
+
+        }
+
+        document.getElementById("score").innerText =
+            totalPoints + " von " + maxPoints + " Punkten";
+
+        document.getElementById("percentage").innerText =
+            percentage + "%";
+
+        document.getElementById("progress").style.width =
+            percentage + "%";
+
+        document.getElementById("category").innerText =
+            category;
+
+        document.getElementById("message").innerText =
+            message;
+
+        document.getElementById("result").style.display =
+            "block";
+
+        document.getElementById("result").scrollIntoView({
+            behavior: "smooth"
+        });
+
     }
-
-    const total = questions.length;
-    const percentage = Math.round((points / total) * 100);
-
-    let category;
-    let message;
-
-    // PERSÖNLICHES ERGEBNIS
-
-    if (percentage >= 80) {
-
-        category = "🏆 Lern-Profi!";
-        message = "Starke Leistung! Du hast ein sehr gutes Wissen.";
-
-    } else if (percentage >= 50) {
-
-        category = "📚 Wissenssammler!";
-        message = "Gut gemacht! Du kennst dich schon ziemlich gut aus.";
-
-    } else {
-
-        category = "🚀 Entdecker!";
-        message = "Hier gibt es noch einiges zu lernen. Bleib dran!";
-
-    }
-
-    // ERGEBNIS ANZEIGEN
-
-    document.getElementById("score").innerText =
-        points + " von " + total + " Punkten (" + percentage + "%)";
-
-    document.getElementById("category").innerText = category;
-
-    document.getElementById("message").innerText = message;
-
-    document.getElementById("result").style.display = "block";
-
-    document.getElementById("result").scrollIntoView({
-        behavior: "smooth"
-    });
-
-});
+);
 
 
 // QUIZ NEU STARTEN
@@ -312,7 +454,11 @@ function restartQuiz() {
 
     document.getElementById("quiz").reset();
 
-    document.getElementById("result").style.display = "none";
+    document.getElementById("result").style.display =
+        "none";
+
+    document.getElementById("progress").style.width =
+        "0%";
 
     window.scrollTo({
         top: 0,
