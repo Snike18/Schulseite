@@ -2,55 +2,324 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mein Schulprojekt</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schul-Quiz</title>
 
-  <style>
-    body {
-      background: #101827;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 30px 15px;
-    }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-    .box {
-      background: #1e293b;
-      padding: 30px;
-      border-radius: 20px;
-      max-width: 500px;
-      margin: 40px auto;
-    }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
 
-    button {
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 15px 25px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-  </style>
+.container {
+    max-width: 700px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #aab5c5;
+}
+
+.question {
+    background: #1c293c;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #344258;
+}
+
+.question h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.option {
+    display: block;
+    background: #27364c;
+    padding: 13px;
+    margin-top: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #344967;
+}
+
+.option input {
+    margin-right: 10px;
+    accent-color: #38bdf8;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #101827;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0ea5e9;
+}
+
+#result {
+    display: none;
+    background: #1c293c;
+    border: 1px solid #38bdf8;
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+#result h2 {
+    color: #38bdf8;
+}
+
+#score {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    color: #78869b;
+    margin-top: 35px;
+    font-size: 13px;
+}
+</style>
 </head>
 
 <body>
-  <div class="box">
-    <h1>Willkommen! 🚀</h1>
-    <p>Das ist meine erste Website.</p>
 
-    <button onclick="test()">
-      Klick mich!
+<div class="container">
+
+<header>
+    <h1>🎓 Schul-Quiz</h1>
+    <p>Teste dein Wissen und finde heraus, wie gut du bist!</p>
+</header>
+
+<form id="quiz">
+
+    <div id="questions"></div>
+
+    <button type="submit">
+        Auswertung anzeigen
     </button>
 
-    <p id="ausgabe"></p>
-  </div>
+</form>
 
-  <script>
-    function test() {
-      document.getElementById("ausgabe").innerText =
-        "Es funktioniert! 🎉";
+<div id="result">
+    <h2>Dein Ergebnis</h2>
+
+    <div id="score"></div>
+
+    <h3 id="category"></h3>
+
+    <p id="message"></p>
+
+    <button onclick="restartQuiz()">
+        Quiz wiederholen
+    </button>
+</div>
+
+<footer>
+    Schul-Quiz | Version 1.0
+</footer>
+
+</div>
+
+<script>
+
+// HIER KANNST DU DEINE FRAGEN ÄNDERN
+
+const questions = [
+
+    {
+        question: "Welches Organ pumpt Blut durch den Körper?",
+        answers: ["Lunge", "Herz", "Leber", "Magen"],
+        correct: 1
+    },
+
+    {
+        question: "Was ist 12 x 8?",
+        answers: ["86", "92", "96", "108"],
+        correct: 2
+    },
+
+    {
+        question: "Was ist die Hauptstadt von Frankreich?",
+        answers: ["Madrid", "Berlin", "Rom", "Paris"],
+        correct: 3
+    },
+
+    {
+        question: "Welche Wortart beschreibt eine Tätigkeit?",
+        answers: ["Nomen", "Verb", "Adjektiv", "Artikel"],
+        correct: 1
+    },
+
+    {
+        question: "Welcher Planet ist der Sonne am nächsten?",
+        answers: ["Venus", "Mars", "Merkur", "Jupiter"],
+        correct: 2
     }
-  </script>
+
+];
+
+// FRAGEN AUF DER SEITE ANZEIGEN
+
+const questionContainer = document.getElementById("questions");
+
+function showQuestions() {
+
+    questionContainer.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        let html = `
+            <div class="question">
+                <h3>${index + 1}. ${q.question}</h3>
+        `;
+
+        q.answers.forEach((answer, answerIndex) => {
+
+            html += `
+                <label class="option">
+                    <input
+                        type="radio"
+                        name="question${index}"
+                        value="${answerIndex}"
+                    >
+                    ${answer}
+                </label>
+            `;
+
+        });
+
+        html += "</div>";
+
+        questionContainer.innerHTML += html;
+
+    });
+
+}
+
+showQuestions();
+
+
+// AUSWERTUNG
+
+document.getElementById("quiz").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let points = 0;
+
+    // Prüfen, ob alle Fragen beantwortet wurden
+
+    for (let i = 0; i < questions.length; i++) {
+
+        const selected = document.querySelector(
+            `input[name="question${i}"]:checked`
+        );
+
+        if (!selected) {
+            alert("Bitte beantworte zuerst alle Fragen!");
+            return;
+        }
+
+        if (Number(selected.value) === questions[i].correct) {
+            points++;
+        }
+
+    }
+
+    const total = questions.length;
+    const percentage = Math.round((points / total) * 100);
+
+    let category;
+    let message;
+
+    // PERSÖNLICHES ERGEBNIS
+
+    if (percentage >= 80) {
+
+        category = "🏆 Lern-Profi!";
+        message = "Starke Leistung! Du hast ein sehr gutes Wissen.";
+
+    } else if (percentage >= 50) {
+
+        category = "📚 Wissenssammler!";
+        message = "Gut gemacht! Du kennst dich schon ziemlich gut aus.";
+
+    } else {
+
+        category = "🚀 Entdecker!";
+        message = "Hier gibt es noch einiges zu lernen. Bleib dran!";
+
+    }
+
+    // ERGEBNIS ANZEIGEN
+
+    document.getElementById("score").innerText =
+        points + " von " + total + " Punkten (" + percentage + "%)";
+
+    document.getElementById("category").innerText = category;
+
+    document.getElementById("message").innerText = message;
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+// QUIZ NEU STARTEN
+
+function restartQuiz() {
+
+    document.getElementById("quiz").reset();
+
+    document.getElementById("result").style.display = "none";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
 </body>
 </html>
