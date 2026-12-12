@@ -18,7 +18,20 @@ body {
     margin: 0;
     padding: 35px 18px;
     font-family: Arial, sans-serif;
-    background: #F2F4CB;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 10%,
+            #e1e9d8 0%,
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 90% 50%,
+            #e8e2d2 0%,
+            transparent 45%
+        ),
+        #F5F1E8;
+
     color: #354334;
 }
 
@@ -29,21 +42,74 @@ body {
 
 header {
     text-align: center;
-    margin-bottom: 35px;
-    padding: 35px 20px;
-    background: #EAE5D9;
-    border: 1px solid #CEC7B7;
-    border-radius: 20px;
+    margin-bottom: 40px;
+    padding: 55px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(225, 233, 216, 0.95),
+            rgba(242, 235, 218, 0.95)
+        );
+
+    border: 1px solid #C9CBB8;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.city-label {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #D7DFCD;
+    color: #526449;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
 }
 
 header h1 {
-    font-size: 35px;
-    color: #526449;
+    font-size: 40px;
+    color: #43583E;
+    margin-bottom: 18px;
 }
 
 header p {
-    color: #6C7564;
+    color: #626F59;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: auto;
+}
+
+.intro {
+    max-width: 500px;
+    margin: 25px auto 0;
+    padding: 17px;
+    background: rgba(255,255,255,0.45);
+    border: 1px solid #C9CBB8;
+    border-radius: 12px;
+    color: #526449;
     line-height: 1.7;
+}
+
+.start-info {
+    margin-top: 25px;
+    color: #65745B;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    header {
+        padding: 40px 18px;
+    }
 }
 
 .question {
@@ -181,12 +247,29 @@ footer {
 <div class="container">
 
 <header>
-    <h1>🌱 Nachhaltigkeits-Check</h1>
+
+    <div class="city-label">
+        MÜLHEIM AN DER RUHR · UNSERE ZUKUNFT
+    </div>
+
+    <h1>Unsere Stadt. Unsere Zukunft.</h1>
+
     <p>
-        Wie nachhaltig lebst du?
-        Wie stellst du dir die Zukunft Mülheims vor?
-        Finde es heraus!
+        Wie wollen wir in Mülheim in Zukunft leben?
+        Was ist dir wichtig und was können wir gemeinsam
+        verändern?
     </p>
+
+    <div class="intro">
+        Deine Meinung zählt! Beantworte 10 kurze Fragen
+        und zeige uns, wie du dir ein nachhaltiges
+        Mülheim vorstellst.
+    </div>
+
+    <div class="start-info">
+        🌱 10 Fragen &nbsp; · &nbsp; ca. 3 Minuten
+    </div>
+
 </header>
 
 <form id="quiz">
